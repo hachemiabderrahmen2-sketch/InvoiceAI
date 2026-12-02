@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 export interface Invoice {
   id: number;
@@ -54,10 +54,7 @@ export async function uploadInvoice(file: File) {
   return response.json();
 }
 
-export async function updateInvoice(
-  id: number,
-  data: InvoiceUpdate
-): Promise<Invoice> {
+export async function updateInvoice(id: number, data: InvoiceUpdate): Promise<Invoice> {
   const response = await request(`/api/invoices/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
