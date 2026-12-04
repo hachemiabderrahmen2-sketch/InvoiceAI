@@ -1,6 +1,8 @@
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
-
+const API_URL = import.meta.env.PROD
+  ? "https://invoiceai-h2k5.onrender.com"
+  : "http://127.0.0.1:8000";
+  
 export interface Invoice {
   id: number;
   filename: string;
